@@ -1,0 +1,60 @@
+/* Static-export helpers (no visual changes): hidden FAQ answers / closed menu, offline-safe Manrope. */
+[hidden]{display:none!important}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/manrope-latin-800-normal.woff2) format('woff2')}
+
+/* Free Visa Eligibility Check CTA: responsive auto-layout.
+   Width follows the parent, height grows with wrapped text, icon never shrinks.
+   Desktop look is unchanged: single-line buttons still hit the existing 56px min-height. */
+a.cta-elig .cta-label{display:block;min-width:0;text-align:center;text-wrap:balance}
+a.cta-elig{box-sizing:border-box;max-width:100%;padding-top:14px;padding-bottom:14px;overflow-wrap:break-word}
+a.cta-elig>svg{flex:none}
+@media (max-width:720px){a.cta-elig{width:100%;line-height:1.3;padding-left:16px;padding-right:16px}}
+
+/* Enquiry form: on narrow screens the privacy placeholder needs more than 4 lines.
+   Mobile-only; desktop/tablet (>720px) keep rows="4". Stays vertically resizable. */
+@media (max-width:720px){form textarea{min-height:12em}}
+
+/* Privacy Policy page */
+.policy-grid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,760px);gap:80px;align-items:start}
+.policy-toc{position:sticky;top:24px;color:#2B0A4A}
+.policy-toc-h{font-size:12px;font-weight:800;letter-spacing:.14em;margin-bottom:16px}
+.policy-toc ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:600;counter-reset:toc}
+.policy-toc li{counter-increment:toc}
+.policy-toc li:before{content:counter(toc) ". ";font-weight:800}
+.policy-toc a:hover{text-decoration:underline;text-underline-offset:3px}
+.policy-date{margin:0;font-size:14px;font-weight:700;color:#2B0A4A}
+.policy-sec{padding:40px 0;border-top:1px solid rgba(43,10,74,.18)}
+.policy-sec:first-child{border-top:0;padding-top:0}
+.policy-h{margin:0 0 20px;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:#2B0A4A;scroll-margin-top:24px}
+.policy-n{color:#A855D6}
+.policy-sec p,.policy-sec li{font-size:17px;line-height:1.7}
+.policy-sec p{margin:0 0 16px;max-width:68ch}
+.policy-sec ul{margin:0 0 16px;padding-left:22px;max-width:68ch}
+.policy-sec li{margin-bottom:8px}
+.policy-sec a{font-weight:700;color:#2B0A4A;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.policy-note{background:#F1E8F7;border-left:4px solid #D9A640;border-radius:0 12px 12px 0;padding:20px 24px}
+.policy-contact{display:flex;flex-direction:column;gap:8px;font-style:normal;font-size:17px;line-height:1.6;background:#F1E8F7;border-radius:12px;padding:24px 28px;max-width:68ch}
+.policy-back{margin:24px 0 0!important}
+@media (max-width:1024px){.policy-grid{grid-template-columns:minmax(0,1fr);gap:40px}.policy-toc{position:static}.policy-toc ol{font-size:16px}}
+@media (max-width:720px){.policy-h{font-size:24px}.policy-sec{padding:32px 0}.policy-sec p,.policy-sec li{font-size:16px}.policy-note,.policy-contact{padding:20px}.policy-back .btn{width:100%}}
+
+/* Services ticker (Home). Two identical groups; track moves -50% for a seamless loop. */
+.tc-ticker{background:rgb(168,85,214);color:rgb(18,4,31);overflow:hidden;padding:18px 0;font-size:13px;font-weight:800;letter-spacing:.14em;line-height:1.5}
+.tc-ticker-track{display:flex;width:max-content;animation:tc-ticker-scroll 60s linear infinite;will-change:transform}
+.tc-ticker-group,.tc-ticker-set{display:flex;align-items:center;flex:0 0 auto}
+.tc-ticker-item{white-space:nowrap}
+.tc-ticker-sep{flex:0 0 auto;width:8px;height:8px;margin:0 28px;background:#D9A640;transform:rotate(45deg)}
+@keyframes tc-ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (hover:hover){.tc-ticker:hover .tc-ticker-track{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){
+ .tc-ticker{padding:18px 24px}
+ .tc-ticker-track{animation:none;display:block;width:auto;will-change:auto}
+ .tc-ticker-group{display:block}
+ .tc-ticker-group+.tc-ticker-group,.tc-ticker-group>.tc-ticker-set+.tc-ticker-set{display:none}
+ .tc-ticker-set{display:flex;flex-wrap:wrap;justify-content:center;row-gap:12px}
+ .tc-ticker-set .tc-ticker-sep:last-child{display:none}
+}
