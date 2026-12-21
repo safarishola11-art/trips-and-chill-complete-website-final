@@ -1,0 +1,243 @@
+/* ==========================================================================
+   Trips and Chill: design tokens and shared component styles
+   PROVISIONAL: colour values were estimated from the original homepage
+   screenshot. Replace with the official brand values when supplied; every
+   page reads these variables, so one edit here updates the whole prototype.
+   ========================================================================== */
+
+:root{
+  /* Colour (provisional) */
+  --tc-purple:#2B0A4A;      /* primary: deep purple */
+  --tc-violet:#A855D6;      /* soft violet: emphasis, large text only on light backgrounds */
+  --tc-gold:#D9A640;        /* warm gold: primary action on dark, accents */
+  --tc-cream:#FAF7F2;       /* ivory page background */
+  --tc-lilac:#F1E8F7;       /* soft section background */
+  --tc-ink:#1E0A33;         /* body text */
+
+  /* Typography */
+  --tc-font:'Manrope',system-ui,sans-serif;
+  --tc-fw-regular:400; --tc-fw-medium:500; --tc-fw-semibold:600; --tc-fw-bold:700; --tc-fw-extra:800;
+  --tc-h1:56px; --tc-h2:48px; --tc-h3:22px;
+  --tc-lead:19px; --tc-body:16px; --tc-small:14px; --tc-tiny:12px;
+  --tc-lh-tight:1.05; --tc-lh-snug:1.2; --tc-lh-body:1.5;
+  --tc-tracking-tight:-.02em; --tc-tracking-eyebrow:.14em;
+
+  /* Spacing (8px base) */
+  --tc-s1:4px; --tc-s2:8px; --tc-s3:12px; --tc-s4:16px; --tc-s5:20px; --tc-s6:24px;
+  --tc-s8:32px; --tc-s10:40px; --tc-s12:48px; --tc-s14:56px; --tc-s16:64px; --tc-s28:112px;
+
+  /* Layout */
+  --tc-gutter:64px;         /* page side padding */
+  --tc-section-y:112px;     /* section top/bottom padding */
+  --tc-maxw:1440px;         /* page max width */
+
+  /* Radii */
+  --tc-r-sm:6px; --tc-r-md:8px; --tc-r-lg:12px;
+
+  /* Elevation (one purple-tinted shadow family; use the lowest level that works)
+     sh-1 resting card on lilac/cream | sh-2 raised: form, hero image, card hover
+     sh-dark cream surface on purple  | sh-btn / sh-btn-hover / sh-press: buttons
+     sh-field recessed input          | -1px/-2px lift on hover, 0 on press */
+  --tc-sh-1:0 1px 2px rgba(43,10,74,.07),0 3px 10px rgba(43,10,74,.08);
+  --tc-sh-2:0 2px 4px rgba(43,10,74,.08),0 10px 28px rgba(43,10,74,.14);
+  --tc-sh-dark:0 2px 4px rgba(10,2,20,.30),0 12px 28px rgba(10,2,20,.34);
+  --tc-sh-btn:0 1px 2px rgba(30,10,51,.30),0 3px 8px rgba(30,10,51,.18);
+  --tc-sh-btn-hover:0 2px 4px rgba(30,10,51,.30),0 8px 18px rgba(30,10,51,.24);
+  --tc-sh-press:inset 0 2px 4px rgba(10,2,20,.28);
+  --tc-sh-field:inset 0 1px 2px rgba(43,10,74,.10);
+  --tc-lift-1:-1px; --tc-lift-2:-2px;
+  --tc-arrow-nudge:4px; --tc-arrow-press:-1px;   /* CTA arrow: hover/focus slides right, press recoils */
+
+  /* Motion */
+  --tc-dur-1:120ms; --tc-dur-2:200ms; --tc-dur-3:360ms;
+  --tc-ease:cubic-bezier(.2,.6,.2,1);
+
+  /* Control sizes */
+  --tc-tap:48px; --tc-btn-h:56px;
+}
+/* Breakpoints (media queries cannot read variables): tablet 1024px, mobile 720px */
+@media (max-width:1024px){:root{--tc-gutter:40px;--tc-section-y:80px;--tc-h1:52px;--tc-h2:40px}}
+@media (max-width:720px){:root{--tc-gutter:20px;--tc-section-y:64px;--tc-h1:40px;--tc-h2:32px;--tc-lead:17px}}
+
+/* Base (scoped to .tc so loading this file never changes unrelated content) */
+body{margin:0}
+.tc,.tc *{box-sizing:border-box}
+:where(.tc) a{color:inherit;text-decoration:none}
+:where(.tc) a:hover{opacity:.88}
+.tc button,.tc input,.tc select,.tc textarea{font-family:inherit}
+.tc button{cursor:pointer}
+/* Focus indicator (single source for every page): purple / cream / purple rings (2px each).
+   Purple bands show on cream, lilac and gold; the cream band shows on purple, including purple
+   buttons and cards, where the inner purple band merges into the element. */
+:focus-visible{outline:2px solid var(--tc-purple);outline-offset:4px;box-shadow:0 0 0 2px var(--tc-purple),0 0 0 4px var(--tc-cream)!important}
+#main-content:focus{outline:none;box-shadow:none!important}
+
+/* Skip link: hidden until focused, then pinned top-left without moving the header */
+.skip-link:not(:focus){position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link:focus{position:fixed;top:12px;left:12px;z-index:1000;padding:12px 20px;border-radius:var(--tc-r-md);background:var(--tc-cream);color:var(--tc-purple);font-size:15px;font-weight:var(--tc-fw-extra)}
+.tc{width:100%;font-family:var(--tc-font);color:var(--tc-ink);background:var(--tc-cream);line-height:var(--tc-lh-body)}
+
+/* Layout */
+.wrap{max-width:var(--tc-maxw);margin:0 auto;padding-left:var(--tc-gutter);padding-right:var(--tc-gutter)}
+.sec{padding-top:var(--tc-section-y);padding-bottom:var(--tc-section-y)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tc-s16);align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tc-s6)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--tc-s6)}
+.hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media (max-width:1024px){
+  .grid2{grid-template-columns:minmax(0,1fr);gap:var(--tc-s10)}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .grid3,.grid4{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Typography */
+.eyebrow{display:flex;align-items:center;gap:var(--tc-s3);font-size:var(--tc-tiny);font-weight:var(--tc-fw-extra);letter-spacing:var(--tc-tracking-eyebrow)}
+.eyebrow:before{content:"";display:inline-block;width:28px;height:2px;background:currentColor}
+.h1{margin:0;font-size:var(--tc-h1);line-height:var(--tc-lh-tight);font-weight:var(--tc-fw-extra);letter-spacing:var(--tc-tracking-tight);text-wrap:balance}
+.h2{margin:0;font-size:var(--tc-h2);line-height:1.1;font-weight:var(--tc-fw-extra);letter-spacing:var(--tc-tracking-tight)}
+.h3{margin:0;font-size:var(--tc-h3);line-height:var(--tc-lh-snug);font-weight:var(--tc-fw-extra)}
+.lead{margin:0;font-size:var(--tc-lead)}
+.violet{color:var(--tc-violet)}
+
+/* Buttons */
+.btn{min-height:var(--tc-btn-h);padding:0 28px;border-radius:var(--tc-r-lg);display:inline-flex;align-items:center;justify-content:center;gap:var(--tc-s3);font-size:var(--tc-body);font-weight:var(--tc-fw-extra);border:0;text-align:center}
+.btn-primary{background:var(--tc-purple);color:var(--tc-cream)}
+.btn-gold{background:var(--tc-gold);color:var(--tc-purple)}
+.btn-outline{border:2px solid var(--tc-purple);color:var(--tc-purple);background:transparent}
+@media (max-width:720px){.btn{width:100%}}
+
+/* Surfaces */
+.card{background:var(--tc-cream);color:var(--tc-ink);border-radius:var(--tc-r-lg);padding:var(--tc-s8)}
+.photo{background:var(--tc-lilac);border-radius:var(--tc-r-lg);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--tc-purple);font-size:var(--tc-small);font-weight:var(--tc-fw-semibold);padding:var(--tc-s6);position:relative}
+.tick{flex:none;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:720px){.card{padding:var(--tc-s6)}}
+
+/* ---- Site chrome: shared header (SiteHeader) ---- */
+.announce{background:var(--tc-purple);color:var(--tc-cream);padding:10px var(--tc-s5);text-align:center;font-size:13px;font-weight:var(--tc-fw-semibold)}
+.hdr{background:var(--tc-cream);padding:var(--tc-s5) var(--tc-gutter);display:flex;justify-content:space-between;align-items:center;gap:var(--tc-s6)}
+.logo{display:inline-flex;align-items:center;gap:10px;flex:none}
+.logo-name{font-size:20px;font-weight:var(--tc-fw-extra);line-height:1;letter-spacing:-.01em;color:var(--tc-purple);white-space:nowrap}
+.logo img{display:block;height:44px;width:auto}
+/* Keeps the nav where it sat when the header logo block was 158px wide (logo + name = 188px) */
+@media (min-width:1025px){.logo{margin-right:-30.05px}}
+.hdr-nav{display:flex;align-items:center;gap:36px;font-size:15px;font-weight:var(--tc-fw-semibold)}
+.hdr-link{padding-bottom:2px;border-bottom:3px solid transparent;color:var(--tc-ink)}
+.hdr-link.is-current{font-weight:var(--tc-fw-extra);color:var(--tc-purple);border-bottom-color:var(--tc-gold)}
+.hdr .hdr-cta{min-height:var(--tc-tap);padding:0 22px;font-size:15px;font-weight:var(--tc-fw-bold);width:auto}
+.hdr-burger{display:none;min-height:var(--tc-tap);padding:0 var(--tc-s4);border-radius:var(--tc-r-lg);border:2px solid var(--tc-purple);background:transparent;color:var(--tc-purple);font-size:15px;font-weight:var(--tc-fw-extra);align-items:center;gap:10px}
+.hdr-menu{display:none;flex-direction:column;padding:var(--tc-s2) var(--tc-gutter) var(--tc-s6);gap:var(--tc-s1);background:var(--tc-cream);border-top:1px solid var(--tc-purple);border-bottom:1px solid var(--tc-purple)}
+.hdr-menu .hdr-mlink{padding:14px 0;font-size:17px;font-weight:var(--tc-fw-bold);color:var(--tc-purple);border-bottom:1px solid var(--tc-lilac)}
+.hdr-menu .hdr-mlink.is-current{color:var(--tc-violet)}
+.hdr-menu .btn{margin-top:var(--tc-s4);width:100%}
+@media (max-width:1024px){
+  .hdr{padding:var(--tc-s4) var(--tc-gutter)}
+  .hdr .hdr-nav,.hdr .hdr-cta{display:none}
+  .hdr-burger{display:inline-flex}
+  .hdr-menu{display:flex}
+}
+
+/* ---- Site chrome: shared footer (SiteFooter) ---- */
+/* .tc.ft (two classes) so page-local legacy .tc rules cannot override the footer colours */
+.tc.ft{background:var(--tc-purple);color:var(--tc-cream);padding-top:var(--tc-s14);padding-bottom:var(--tc-s8)}
+.ft-inner{display:flex;flex-direction:column;gap:var(--tc-s10)}
+.ft-top{display:flex;justify-content:space-between;gap:var(--tc-s10);flex-wrap:wrap}
+.ft-brand{display:flex;flex-direction:column;gap:var(--tc-s4);max-width:320px;font-size:var(--tc-small)}
+.ft-brand p{margin:0}
+.ft-logo{align-self:flex-start;display:inline-flex;align-items:center;height:38px;font-size:20px;font-weight:var(--tc-fw-extra);letter-spacing:-.01em;line-height:1;color:var(--tc-cream);white-space:nowrap}
+.ft-col{display:flex;flex-direction:column;gap:var(--tc-s3);font-size:var(--tc-small)}
+.ft-col .ft-h{margin:0;font-size:var(--tc-tiny);font-weight:var(--tc-fw-extra);letter-spacing:var(--tc-tracking-eyebrow)}
+.ft-bottom{display:flex;justify-content:space-between;gap:var(--tc-s3);flex-wrap:wrap;font-size:var(--tc-tiny);border-top:1px solid var(--tc-cream);padding-top:var(--tc-s6)}
+@media (max-width:720px){
+  .tc.ft{padding-bottom:104px}
+  .ft-top{flex-direction:column;gap:var(--tc-s8)}
+  .ft-brand{max-width:none}
+  .ft-col{gap:0}
+  .ft-col .ft-h{margin-bottom:var(--tc-s2)}
+  .ft-col a,.ft-brand .ft-logo{display:flex;align-items:center;min-height:var(--tc-tap)}
+  .ft-brand .ft-logo{min-height:0;display:inline-flex}
+  .ft-bottom{flex-direction:column}
+}
+
+/* ==========================================================================
+   Depth and interaction layer
+   Shadows are tokens (above). Flat on purpose: page grounds, lilac cards on
+   cream, FAQ rows, text links and the footer. Transforms only on devices
+   that hover, and never when the visitor prefers reduced motion.
+   The focus ring above is !important, so it always wins over elevation.
+   ========================================================================== */
+
+/* -- Cards and panels -- */
+.card,main article,main form{box-shadow:var(--tc-sh-1);transition:box-shadow var(--tc-dur-2) var(--tc-ease),transform var(--tc-dur-2) var(--tc-ease)}
+.card[style*="F1E8F7"]{box-shadow:none}                      /* tonal cards already separate from cream */
+form.card,main form{box-shadow:var(--tc-sh-2)}              /* the enquiry form sits on gold */
+[style*="background:#2B0A4A"] .card,[style*="background: #2B0A4A"] .card,
+[style*="background: #2B0A4A"] article,[style*="background:#2B0A4A"] article{box-shadow:var(--tc-sh-dark)}
+a.card{box-shadow:var(--tc-sh-2);transition:box-shadow var(--tc-dur-2) var(--tc-ease),transform var(--tc-dur-2) var(--tc-ease)}
+a.card:hover{opacity:1}
+
+/* -- Buttons: resting depth, hover lift, pressed inset. Size, colour, type untouched. -- */
+.btn,.fx-btn{transition:transform var(--tc-dur-1) var(--tc-ease),box-shadow var(--tc-dur-2) var(--tc-ease),filter var(--tc-dur-2) var(--tc-ease),background-color var(--tc-dur-2) var(--tc-ease)}
+.btn:not(.btn-outline),.fx-btn:not(.fx-outline){box-shadow:var(--tc-sh-btn)}
+.btn:hover,.fx-btn:hover{opacity:1}
+.btn:not(.btn-outline):hover,.fx-btn:not(.fx-outline):hover{filter:brightness(1.07)}
+.btn:not(.btn-outline):active,.fx-btn:not(.fx-outline):active{transform:none;box-shadow:var(--tc-sh-press);filter:brightness(.94)}
+.btn-outline:hover,.fx-outline:hover{background-color:rgba(43,10,74,.07)}
+.fx-outline-light:hover{background-color:rgba(250,247,242,.12)}
+.btn-outline:active,.fx-outline:active{background-color:rgba(43,10,74,.14)}
+.fx-outline-light:active{background-color:rgba(250,247,242,.2)}
+
+/* -- Images: framed, not zoomed. Only card photos ease in on card hover. -- */
+.photo-hero,main :not(article)>:has(>.himg){box-shadow:var(--tc-sh-2)}
+.himg,.photo-hero>img{transition:transform var(--tc-dur-3) var(--tc-ease)}
+
+/* -- Tonal grounds: a faint top light on dark and gold bands only -- */
+section[style*="background:#2B0A4A"],section[style*="background: #2B0A4A"],
+div[style*="background: #2B0A4A"][style*="padding: 96px"]{background-image:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,0) 55%)!important}
+section[style*="background:#D9A640"],section[style*="background: #D9A640"]{background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 60%)!important}
+
+/* -- Form fields: recessed at rest, outlined on hover, ring on focus, dimmed when disabled -- */
+input,select,textarea{box-shadow:var(--tc-sh-field);transition:box-shadow var(--tc-dur-2) var(--tc-ease),background-color var(--tc-dur-2) var(--tc-ease)}
+input:hover:not(:focus-visible):not(:disabled),select:hover:not(:focus-visible):not(:disabled),textarea:hover:not(:focus-visible):not(:disabled){box-shadow:var(--tc-sh-field),0 0 0 1px var(--tc-purple)}
+input:disabled,select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed;box-shadow:none;background-color:var(--tc-lilac)!important}
+select{cursor:pointer}
+
+/* -- FAQ accordions: the +/- becomes a chip: hover, pressed and open are distinct -- */
+main button[aria-expanded]{transition:color var(--tc-dur-2) var(--tc-ease)}
+main button[aria-expanded]>span[aria-hidden]{width:24px;height:24px;margin:0 0 0 -11px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;transition:background-color var(--tc-dur-2) var(--tc-ease),color var(--tc-dur-2) var(--tc-ease)}
+main button[aria-expanded]:hover>span[aria-hidden]{background-color:var(--tc-lilac)}
+main button[aria-expanded]:active>span[aria-hidden]{background-color:#E2D0F0}
+main button[aria-expanded="true"]>span[aria-hidden]{background-color:var(--tc-purple);color:var(--tc-cream)}
+
+/* -- Navigation -- */
+.hdr-link{transition:border-color var(--tc-dur-2) var(--tc-ease)}
+.hdr-link:not(.is-current):hover{border-bottom-color:rgba(43,10,74,.35);opacity:1}
+.hdr-burger{transition:background-color var(--tc-dur-2) var(--tc-ease),box-shadow var(--tc-dur-2) var(--tc-ease)}
+.hdr-burger:hover{background-color:var(--tc-lilac)}
+.hdr-burger:active,.hdr-burger[aria-expanded="true"]{background-color:var(--tc-lilac);box-shadow:var(--tc-sh-press)}
+.hdr-menu .hdr-mlink{transition:background-color var(--tc-dur-1) var(--tc-ease)}
+.hdr-menu .hdr-mlink:hover{background-color:var(--tc-lilac);opacity:1}
+.ft-col a:hover,.ft-logo:hover{text-decoration:underline;text-underline-offset:4px;opacity:1}
+
+/* -- Hover transforms: hover-capable pointers only, and only without reduced-motion -- */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .btn:not(.btn-outline):hover,.fx-btn:not(.fx-outline):hover{transform:translateY(var(--tc-lift-1));box-shadow:var(--tc-sh-btn-hover)}
+  .btn:not(.btn-outline):active,.fx-btn:not(.fx-outline):active{transform:none}
+  /* only cards that lead somewhere lift */
+  :is(.card,main article):not(form):has(a.btn,a.fx-btn,a[href$=".html"]):hover,a.card:hover{transform:translateY(var(--tc-lift-2));box-shadow:var(--tc-sh-2)}
+  :is([style*="background:#2B0A4A"],[style*="background: #2B0A4A"]) :is(.card,article):not(form):has(a.btn,a.fx-btn,a[href$=".html"]):hover{box-shadow:0 4px 8px rgba(10,2,20,.34),0 18px 36px rgba(10,2,20,.4)}
+  main article:hover .himg{transform:scale(1.03)}
+}
+/* -- CTA arrow (right-pointing arrows only; button text never moves) -- */
+.btn>svg:has(>path[d^="M5 12h14"]),.fx-btn>svg:has(>path[d^="M5 12h14"]){transition:transform var(--tc-dur-2) var(--tc-ease)}
+@media (prefers-reduced-motion:no-preference){
+  @media (hover:hover){
+    .btn:hover>svg:has(>path[d^="M5 12h14"]),.fx-btn:hover>svg:has(>path[d^="M5 12h14"]){transform:translateX(var(--tc-arrow-nudge))}
+  }
+  .btn:focus-visible>svg:has(>path[d^="M5 12h14"]),.fx-btn:focus-visible>svg:has(>path[d^="M5 12h14"]){transform:translateX(var(--tc-arrow-nudge))}
+  .btn:active>svg:has(>path[d^="M5 12h14"]),.fx-btn:active>svg:has(>path[d^="M5 12h14"]){transform:translateX(var(--tc-arrow-press))}   /* also the touch pressed state */
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
