@@ -41,3 +41,20 @@ a.cta-elig>svg{flex:none}
 .policy-back{margin:24px 0 0!important}
 @media (max-width:1024px){.policy-grid{grid-template-columns:minmax(0,1fr);gap:40px}.policy-toc{position:static}.policy-toc ol{font-size:16px}}
 @media (max-width:720px){.policy-h{font-size:24px}.policy-sec{padding:32px 0}.policy-sec p,.policy-sec li{font-size:16px}.policy-note,.policy-contact{padding:20px}.policy-back .btn{width:100%}}
+
+/* Services ticker (Home). Two identical groups; track moves -50% for a seamless loop. */
+.tc-ticker{background:rgb(168,85,214);color:rgb(18,4,31);overflow:hidden;padding:18px 0;font-size:13px;font-weight:800;letter-spacing:.14em;line-height:1.5}
+.tc-ticker-track{display:flex;width:max-content;animation:tc-ticker-scroll 60s linear infinite;will-change:transform}
+.tc-ticker-group,.tc-ticker-set{display:flex;align-items:center;flex:0 0 auto}
+.tc-ticker-item{white-space:nowrap}
+.tc-ticker-sep{flex:0 0 auto;width:8px;height:8px;margin:0 28px;background:#D9A640;transform:rotate(45deg)}
+@keyframes tc-ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (hover:hover){.tc-ticker:hover .tc-ticker-track{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){
+ .tc-ticker{padding:18px 24px}
+ .tc-ticker-track{animation:none;display:block;width:auto;will-change:auto}
+ .tc-ticker-group{display:block}
+ .tc-ticker-group+.tc-ticker-group,.tc-ticker-group>.tc-ticker-set+.tc-ticker-set{display:none}
+ .tc-ticker-set{display:flex;flex-wrap:wrap;justify-content:center;row-gap:12px}
+ .tc-ticker-set .tc-ticker-sep:last-child{display:none}
+}
